@@ -1,0 +1,30 @@
+---
+// Small original diagrams shared by the catalog. No scans or remote images.
+const series = (n: number) => Array.from({length:n}, (_,i) => i)
+---
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="figure-orbit" viewBox="0 0 100 100">
+      {series(16).map(i => <ellipse cx="50" cy="50" rx="23" ry="43" transform={`rotate(${i*11.25} 50 50)`}/>)}
+    </symbol>
+    <symbol id="figure-triangle" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44"/>
+      <path d="M13 74 51 6 91 66ZM13 74 69 33M51 6 56 70M91 66 32 40"/>
+      <circle cx="52" cy="50" r="22"/>
+      <path d="M13 74 51 94 91 66 94 50 51 6 6 50Z"/>
+    </symbol>
+    <symbol id="figure-cube" viewBox="0 0 100 100">
+      {series(8).map(i => <path d="M21 15H85V79H21Z" transform={`rotate(${i*6} 50 50) scale(${1-i*.055}) translate(${3*i} ${4*i})`}/>)}
+    </symbol>
+    <symbol id="figure-waves" viewBox="0 0 100 100">
+      {series(15).map(i => <path d={`M-4 ${80-i*3}Q${25+i*3} ${-55+i*10} 50 50T104 ${20+i*3}`}/>)}
+    </symbol>
+    <symbol id="figure-cone" viewBox="0 0 100 100">
+      {series(14).map(i => <ellipse cx="50" cy={16+i*5} rx={2+i*2.8} ry={2+i*.75}/>)}
+      <path d="M15 80 49 8 85 80"/>
+    </symbol>
+    <symbol id="figure-ring" viewBox="0 0 100 100">
+      {series(28).map(i => <ellipse cx="72" cy="50" rx="21" ry="14" transform={`rotate(${i*360/28} 50 50)`}/>)}
+    </symbol>
+  </defs>
+</svg>

@@ -1,0 +1,144 @@
+---
+import readme from '../../README.md?raw'
+import { Content as Research } from '../../RESEARCH.md'
+import { parseCatalog, topics, levels } from '../lib/catalog.mjs'
+import { paths } from '../lib/paths.mjs'
+import Art from '../components/Art.astro'
+import Book from '../components/Book.astro'
+import Covers from '../components/Covers.astro'
+import Header from '../components/Header.astro'
+import Icon from '../components/Icon.astro'
+import '../styles/site.css'
+
+const { books, resources } = parseCatalog(readme)
+const featured = ['courant','akopyan','axler','arnold-ode','prasolov-topology','gelfand-shen','feynman','polya','analysis-57','bride','vinberg','vilenkin']
+const findBook = (id: string) => {
+  const book = books.find(book => book.id === id)
+  if (!book) throw Error('Книга не найдена — ' + id)
+  return book
+}
+const ordered = [...featured.map(findBook), ...books.filter(book => !featured.includes(book.id))]
+const description = 'Учебники и задачники по математике и физике. Поиск по темам, рекомендации для самостоятельных занятий и ссылки на открытые издания.'
+const repo = 'https://github.com/uburuntu/awesome-math-ru'
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content={description}/>
+    <meta name="theme-color" content="#f9f8f2"/>
+    <link rel="canonical" href={Astro.site}/>
+    <link rel="alternate" hreflang="en" href="/README.en.html"/>
+    <link rel="icon" href="/favicons/favicon.ico"/>
+    <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png"/>
+    <meta property="og:title" content="Маткниги · Книги по математике"/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:locale" content="ru_RU"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content={Astro.site}/>
+    <title>Маткниги — книги по математике и физике</title>
+  </head>
+  <body id="математический-список-">
+    <a class="skip" href="#каталог">К каталогу</a>
+    <Header/>
+    <main>
+      <div class="hero wrap" id="математический-список">
+        <h1>Книги по<br/><em>математике</em></h1>
+        <p>От школьной геометрии до теории категорий. Выберите, что почитать и с какой задачи начать.</p>
+        <Art/>
+        <form role="search" id="search" hidden>
+          <Icon name="search" size={24}/>
+          <input type="search" name="q" placeholder="Автор, книга или тема" aria-label="Поиск по каталогу" autocomplete="off" />
+          <kbd aria-hidden="true">/</kbd>
+          <button aria-label="Найти книги" type="submit"><Icon name="next" size={23}/></button>
+        </form>
+        <noscript><a href="#каталог">Перейти к списку книг ↓</a></noscript>
+      </div>
+      <section class="library" id="каталог" aria-labelledby="catalog-title">
+        <div class="wrap" id="содержание">
+          <div class="bar">
+            <h2 id="catalog-title">Каталог <span class="count" aria-live="polite" aria-atomic="true">{books.length}</span></h2>
+            <div class="filters" hidden>
+              <label class="choice">
+                <select aria-label="Тема" id="topic">
+                  <option value="">Все темы</option>
+                  {Object.entries(topics).map(([id, label]) => <option value={id}>{label}</option>)}
+                </select>
+                <Icon name="down" size={17}/>
+              </label>
+              <label class="choice">
+                <select aria-label="Уровень" id="level">
+                  <option value="">Все уровни</option>
+                  {Object.entries(levels).map(([id, label]) => <option value={id}>{label}</option>)}
+                </select>
+                <Icon name="down" size={17}/>
+              </label>
+              <label class="available"><input type="checkbox" id="online"/>Есть онлайн</label>
+              <div class="display">
+                <button class="quiet" id="grid" aria-label="Показать обложки" aria-pressed="true" title="С обложками"><Icon name="grid" size={18}/></button>
+                <button class="quiet" id="list" aria-label="Компактный список" aria-pressed="false" title="Списком"><Icon name="list" size={19}/></button>
+              </div>
+            </div>
+          </div>
+          <div class="status" hidden>
+            <span></span><button id="reset" class="quiet"><Icon name="close" size={16}/>Сбросить всё</button>
+          </div>
+          <Covers/>
+          <ul class="shelf">
+            {ordered.map((book,index) => <Book {book} {index}/>)}
+          </ul>
+          <div class="empty" hidden>
+            <h3></h3><p></p>
+          </div>
+          <button type="button" class="more" hidden><span>Показать ещё</span> <Icon name="down" size={18}/></button>
+        </div>
+      </section>
+      <section class="wrap routes" id="подборки">
+        <div class="bar">
+          <h2>С чего начать</h2>
+          <a href="#источники">Как мы выбирали книги <Icon name="down" size={16}/></a>
+        </div>
+        <div class="path-list">
+          {paths.map((path,n) => (
+            <article>
+              <div class="number">0{n + 1}</div>
+              <h3>{path.title}</h3>
+              <p>{path.note}</p>
+              <ol>{path.steps.map(([id, note]) => (
+                <li><a href={'#book-' + id}>{findBook(id).title}</a><p>{note}</p></li>
+              ))}</ol>
+            </article>
+          ))}
+        </div>
+        <details class="research" id="источники">
+          <summary>О книгах и источниках <Icon name="down"/></summary>
+          <div class="reference"><Research/></div>
+        </details>
+      </section>
+      <section class="wrap links" id="математичные-ссылки">
+        <h2>Полезные ресурсы</h2>
+        {resources.map(group => (
+          <details id={group.anchor}>
+            <summary>{group.name}<Icon name="down"/></summary>
+            <ul>
+              {group.links.map(link => <li>
+                <a href={link.href}>{link.name} <Icon name="external" size={15}/></a>
+                <p>{link.note}</p>
+              </li>)}
+            </ul>
+          </details>
+        ))}
+      </section>
+    </main>
+    <footer class="colophon wrap">
+      <a href={repo}>awesome-math-ru <Icon name="external" size={15}/></a>
+      <a href={repo + '/issues/new'}>Предложить книгу <Icon name="external" size={15}/></a>
+      <a href="#математический-список-">Наверх <Icon name="up" size={16}/></a>
+    </footer>
+    <div id="message" role="status"></div>
+    <script>
+      import '../lib/filters.js'
+    </script>
+  </body>
+</html>

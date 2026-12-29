@@ -1,0 +1,21 @@
+---
+import { Content } from '../../README.en.md'
+import Header from '../components/Header.astro'
+import '../styles/site.css'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="An English quick reference to the Russian mathematics and physics reading list."/>
+    <title>Awesome Math — English quick reference</title>
+    <link rel="canonical" href={new URL('/README.en.html', Astro.site)}/>
+    <link rel="alternate" hreflang="ru" href="/"/>
+    <link rel="icon" href="/favicons/favicon.ico"/>
+  </head>
+  <body>
+    <Header english/>
+    <main class="reference wrap"><Content/></main>
+  </body>
+</html>

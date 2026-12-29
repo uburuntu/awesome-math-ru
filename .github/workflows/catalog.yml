@@ -1,0 +1,31 @@
+name: Catalog
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: python3 -m unittest -v
+      - run: python3 build_toc.py
+      - run: npm run build
+      - run: npm test
+      - name: Check committed GitHub Pages output and table of contents
+        run: |
+          git diff --exit-code -- README.md index.html README.en.html static/
+          test -z "$(git ls-files --others --exclude-standard -- static/)"
