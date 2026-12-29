@@ -1,0 +1,81 @@
+---
+// A trefoil drawn by sweeping circular sections along a (2, 3) torus knot.
+// Project each section to an ellipse, then draw the farthest sections first.
+const { sin, cos, hypot, atan2, PI } = Math
+const rings = Array.from({ length: 160 }, (_, i) => {
+  const t = 2 * PI * i / 160
+  const dx = cos(t) + 4 * cos(2*t)
+  const dy = sin(t) - 4 * sin(2*t)
+  const dz = 3 * cos(3*t)
+  return {
+    x: 270 + 46 * (sin(t) + 2 * sin(2*t)),
+    y: 143 + 41 * (-cos(t) + 2 * cos(2*t)),
+    z: sin(3*t),
+    angle: atan2(dy, dx) * 180 / PI,
+    radius: 27 * Math.abs(dz) / hypot(dx, dy, dz),
+  }
+})
+const byDepth = [...rings].sort((a,b) => a.z - b.z)
+const round = (n: number) => n.toFixed(1)
+const rails = [-27, 27].map(offset => 'M' + rings.map(r => {
+  const angle = r.angle * PI / 180
+  return round(r.x - offset * sin(angle)) + ',' + round(r.y + offset * cos(angle))
+}).join(' ') + 'Z')
+---
+<svg class="illustration" viewBox="0 0 540 368" fill="none" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r=".9" fill="#a7a7a4"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="4" patternUnits="userSpaceOnUse">
+      <path d="m-1 5 7-6" stroke="#16064b" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="pages">
+      <stop stop-color="#fffdf4"/><stop offset="1" stop-color="#f3ead9"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#dots)" opacity=".68" d="M15 62h157v153H15zM364 150h150v152H364z"/>
+  <g stroke="#566787" stroke-width="1" stroke-dasharray="4 5">
+    <path d="M45 249 470 29M294 5v326M60 103l414 159"/>
+    <ellipse cx="273" cy="151" rx="214" ry="86" transform="rotate(-17 273 151)"/>
+  </g>
+  <g stroke="#223154" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+    <path fill="url(#hatch)" stroke="none" d="M69 303 328 239l158 63-242 65z"/>
+    <g transform="translate(14 33)">
+      <path fill="#233d96" d="m61 227 224-52 152 50v39l-224 60c-15 4-20-1-30-5L53 270c-13-6-14-37 8-43Z"/>
+      <path fill="url(#pages)" d="m206 288 224-59c-4 8-4 23-1 31l-223 59c-14-2-12-26 0-31Z"/>
+      <path fill="#3155c8" d="m61 227 224-52 152 50-232 62c-9 3-13 10-13 20L46 253q-1-21 15-26Z"/>
+      <g stroke-width=".8">
+        <path d="m202 297 225-60m-213 62 214-57m-225 73 224-60m-221 54 151-39" opacity=".7"/>
+        <path d="M62 235q-8 5-7 29m3-26q-7 6-6 20M176 281q-9 7-7 28m12-26q-8 6-7 28" stroke="#f4e8c8"/>
+      </g>
+      <path fill="#ec5b36" d="m381 272 20-6v39l-10-6-10 11z"/>
+    </g>
+    <g transform="translate(39 18) rotate(-6 242 240)">
+      <path fill="#dd5639" d="m61 220 230-42 147 43v26l-233 54c-9 3-14 0-20-2L55 251q-20-14 6-31Z"/>
+      <path fill="#ff724c" d="m61 220 230-42 147 43-238 54c-8 3-12 8-12 15L47 240q-2-13 14-20Z"/>
+      <path fill="url(#pages)" d="m203 275 229-52c-3 7-3 16 0 21l-228 52c-10 5-15-15-1-21Z"/>
+      <path stroke-width=".7" d="m202 280 227-52m-200 54 200-46m-221 55 165-39"/>
+      <path d="M71 225q-8 7-6 29m5 2q-2-22 6-29" stroke="#f4e8c8"/>
+    </g>
+    <path fill="#ece2cc" d="m68 201 214-45 163 51v29l-225 57q-12 5-25-1L56 239q-13-21 12-38Z"/>
+    <path fill="url(#pages)" d="m215 256 225-49v25l-224 56q-16-7-1-32Z"/>
+    <path fill="#fbf2df" d="m68 201 214-45 163 51-226 54q-16 3-19 18L53 225q0-17 15-24Z"/>
+    <path stroke-width=".75" d="m211 268 227-54m-221 54 209-49m-211 65 224-55m-223 51 80-20"/>
+    <path fill="url(#hatch)" stroke="none" d="m58 221 140 50-3 20-139-53z" opacity=".72"/>
+    <path d="M78 206q-15 6-13 35m8 4q-3-28 12-37"/>
+    <path fill="#254bc2" d="m245 272 24-6v51l-13-7-11 13z"/>
+  </g>
+  <ellipse cx="264" cy="206" rx="111" ry="18" transform="rotate(-5 264 206)" fill="url(#hatch)" opacity=".32"/>
+  <g transform="translate(18 -6) rotate(19 270 145) scale(1 .87)" stroke="#1848b8">
+    {rails.map(d => <path {d} stroke-width="1.4"/>)}
+    {byDepth.map(r => <ellipse rx={round(r.radius)} ry="27" transform={`translate(${round(r.x)} ${round(r.y)}) rotate(${round(r.angle)})`} stroke-width="1.45" fill="#f9f8f1" fill-opacity=".25"/>)}
+  </g>
+  <g stroke="#d64e2b" fill="#ee633c" stroke-width="1.3">
+    <circle cx="83" cy="117" r="5"/><circle cx="427" cy="51" r="6"/><circle cx="461" cy="254" r="4"/>
+    <path d="M418 91v26m-13-13h26m-321 62h24m-12-12v24"/>
+  </g>
+  <g fill="#213152" font-family="Georgia,serif" font-style="italic" font-size="19">
+    <text x="61" y="104">A</text><text x="439" y="43">B</text><text x="474" y="271">C</text>
+  </g>
+</svg>

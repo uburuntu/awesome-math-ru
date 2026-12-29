@@ -2,7 +2,7 @@
 
 English quick reference for the Russian awesome math list.
 
-[Russian version](README.md)
+[Russian catalog](https://awesome-math-ru.rmbk.me/) · [Russian README](https://github.com/uburuntu/awesome-math-ru/blob/master/README.md)
 
 ## Contents
 
@@ -20,6 +20,7 @@ English quick reference for the Russian awesome math list.
   - [Geometry](#geometry)
   - [Trigonometry](#trigonometry)
   - [Introductory Calculus](#introductory-calculus)
+  - [Probability](#probability)
 - [Core Mathematics](#core-mathematics)
   - [General Algebra](#general-algebra)
   - [Linear Algebra](#linear-algebra)
@@ -46,19 +47,17 @@ English quick reference for the Russian awesome math list.
 
 ### Resources
 
-- [Library Genesis](http://gen.lib.rus.ec) - Large online library with many books from this list.
-- [Kolxo3 Library](https://kolxo3.tk/) - Electronic library focused on science literature.
-- [Kvant Library](http://math.ru/lib/ser/bmkvant) - Books from the physics and mathematics editorial office of Nauka.
-- [Mathprofi.net](http://mathprofi.net) - Accessible higher mathematics through roughly the second university year.
+- [Kvant Library](https://math.ru/lib/ser/bmkvant) - Books from the physics and mathematics editorial office of Nauka.
+- [Mathprofi.net](https://mathprofi.net) - Accessible higher mathematics through roughly the second university year.
 - [Math Stack Exchange](https://math.stackexchange.com) - Mathematics Q&A.
 - [MathOverflow](https://mathoverflow.net) - Research-level mathematics discussion.
-- [Freely available books](https://www.mccme.ru/free-books/) - Free books from MCCME.
+- [Freely available books](https://old.mccme.ru/free-books/) - Free books from MCCME.
 
 ### Communities
 
 - [MSU Faculty of Mechanics and Mathematics Telegram chat](https://t.me/mechmath) - Discuss mathematics and suggestions for this list.
 - [Infernal Math Telegram chat](https://t.me/matheden) - Discussion and problem solving.
-- [dxdy.ru](http://dxdy.ru) - Scientific forum with a large mathematics community.
+- [dxdy.ru](https://dxdy.ru) - Scientific forum with a large mathematics community.
 - [/math/](https://2ch.hk/math) - Mathematics board.
 
 ### VK Groups
@@ -73,7 +72,7 @@ English quick reference for the Russian awesome math list.
 
 ### Tools
 
-- [WolframAlpha](https://www.wolframalpha.com) - Problem solver for early university courses with many [math examples](https://www.wolframalpha.com/examples/Math.html).
+- [WolframAlpha](https://www.wolframalpha.com) - Problem solver for early university courses with many [math examples](https://www.wolframalpha.com/examples/mathematics/).
 
 ### Popular Mathematics
 
@@ -81,9 +80,8 @@ English quick reference for the Russian awesome math list.
 
 ### Lists of Lists
 
-- [Math Textbook Recommendations](http://4chan-science.wikia.com/wiki/Math_Textbook_Recommendations)
-- [The MAA Basic Library List](https://www.maa.org/press/maa-reviews/the-basic-library-list-maas-recommendations-for-undergraduate-libraries)
-- [How to Become a Pure Mathematician](https://hbpms.blogspot.fr)
+- [The MAA Basic Library List](https://maa.org/the-basic-library-list-the-basic-library-list-maas-recommendations-for-undergraduate-librariesthe-basic-library-list/)
+- [How to Become a Pure Mathematician](https://hbpms.blogspot.com)
 - [Chicago undergraduate mathematics bibliography](https://www.ocf.berkeley.edu/~abhishek/chicmath.htm)
 - [NMU Literature](https://docs.google.com/spreadsheets/d/1UWwIIAFwSwOQLK3m--LOaMOvHUivFDEz-JAnLa87i7Q)
 - [HSE Faculty of Mathematics recommendations](https://math.hse.ru/books)
@@ -92,6 +90,7 @@ English quick reference for the Russian awesome math list.
 
 ### General Courses
 
+- V. I. Arnold: *Problems for Children from 5 to 15*.
 - Courant and Robbins: *What Is Mathematics?*
 - M. I. Skanavi: *Elementary Mathematics*.
 - G. V. Dorofeev, M. K. Potapov, N. Kh. Rozov: mathematics for university entrance exams.
@@ -105,6 +104,8 @@ English quick reference for the Russian awesome math list.
 
 ### Geometry
 
+- A. V. Akopyan: *Geometry in Pictures*.
+- V. V. Prasolov: *Problems in Plane Geometry*.
 - A. D. Alexandrov, A. L. Werner, V. I. Ryzhik: *Geometry* for grades 10-11.
 - Ya. P. Ponarin: *Elementary Geometry*, two volumes.
 - A. Yu. Kalinin, D. A. Tereshin: *Geometry*, grades 10-11.
@@ -117,14 +118,19 @@ English quick reference for the Russian awesome math list.
 
 ### Introductory Calculus
 
-- B. M. Davidovich: *Mathematical Analysis at School 57*.
+- B. M. Davidovich, P. E. Pushkar, Yu. V. Chekanov: *Mathematical Analysis at School 57*.
 - L. S. Pontryagin: *Introduction to Higher Mathematics*, four books.
 - Ya. B. Zeldovich: *Higher Mathematics for Beginners and Its Applications to Physics*.
+
+### Probability
+
+- A. Shen: *Probability: Examples and Problems*.
 
 ## Core Mathematics
 
 ### General Algebra
 
+- E. B. Vinberg, E. E. Demidov, O. V. Shvartsman: *Problems in Algebra*.
 - E. B. Vinberg: *A Course in Algebra*.
 - A. I. Kostrikin: *Introduction to Algebra*.
 - A. G. Kurosh: *Higher Algebra*, *Lectures on General Algebra*, *Group Theory*.
@@ -150,12 +156,12 @@ English quick reference for the Russian awesome math list.
 - G. Shilov: *Linear Algebra*.
 - K. Hoffman, R. Kunze: *Linear Algebra*.
 - P. Halmos: *Finite-Dimensional Vector Spaces*.
-- P. Peterson: *Linear Algebra*.
+- P. Petersen: *Linear Algebra*.
 - S. Roman: *Advanced Linear Algebra*.
 
 ### Mathematical Analysis
 
-- T. Tao: *Real Analysis*.
+- T. Tao: *Analysis I*.
 - C. Pugh: *Real Mathematical Analysis*.
 - W. Rudin: *Principles of Mathematical Analysis*.
 - V. A. Zorich: *Mathematical Analysis*.
@@ -182,12 +188,13 @@ English quick reference for the Russian awesome math list.
 - Yu. G. Borisovich, N. M. Bliznyakov, Ya. A. Izrailevich, T. N. Fomenko: *Introduction to Topology*.
 - V. Runde: *A Taste of Topology*.
 - J. Strom: *Modern Classical Homotopy Theory*.
-- T. Dieck: *Algebraic Topology*.
+- T. tom Dieck: *Algebraic Topology*.
 - M. Crossley: *Essential Topology*.
 - Milnor and Wallace: *Differential Topology*.
 
 ### Logic
 
+- N. K. Vereshchagin, A. Shen: *Basic Set Theory*.
 - S. C. Kleene: *Introduction to Metamathematics*, *Mathematical Logic*.
 - R. Stoll: *Sets, Logic, and Axiomatic Theories*.
 
@@ -200,6 +207,7 @@ English quick reference for the Russian awesome math list.
 
 ### Advanced Mathematical Analysis
 
+- S. M. Lvovsky: *Lectures on Complex Analysis*.
 - A. I. Markushevich: *Theory of Functions of a Complex Variable*.
 - S. Ramanan: *Global Calculus*.
 - H. Amann, J. Escher: *Analysis*.
@@ -211,6 +219,7 @@ English quick reference for the Russian awesome math list.
 
 ### Category Theory
 
+- E. Riehl: *Category Theory in Context*.
 - S. Mac Lane: *Categories for the Working Mathematician*.
 - R. Goldblatt: *Topoi: The Categorial Analysis of Logic*.
 
@@ -218,8 +227,8 @@ English quick reference for the Russian awesome math list.
 
 - B. A. Dubrovin, S. P. Novikov, A. T. Fomenko: *Modern Geometry*.
 - M. Spivak: *A Comprehensive Introduction to Differential Geometry*.
-- K. Nomizu: *Foundations of Differential Geometry*.
-- J. Lee: *Manifolds and Differential Geometry*.
+- S. Kobayashi, K. Nomizu: *Foundations of Differential Geometry*.
+- Jeffrey M. Lee: *Manifolds and Differential Geometry*.
 - L. Nicolaescu: *Lectures on the Geometry of Manifolds*.
 - P. Michor: *Topics in Differential Geometry*.
 
@@ -232,8 +241,8 @@ English quick reference for the Russian awesome math list.
 - Yu. I. Manin: introduction to schemes and quantum groups.
 - R. Vakil: *Foundations of Algebraic Geometry*.
 - S. Bosch: *Algebraic Geometry and Commutative Algebra*.
-- U. Gortz, T. Wedhorn: *Algebraic Geometry*.
-- E. Harris: *The Geometry of Schemes*.
+- U. Görtz, T. Wedhorn: *Algebraic Geometry*.
+- D. Eisenbud, J. Harris: *The Geometry of Schemes*.
 
 ### Advanced Topology
 
@@ -249,12 +258,12 @@ English quick reference for the Russian awesome math list.
 - V. B. Alekseev: *Abel's Theorem in Problems and Solutions*.
 - N. Ya. Vilenkin: *Stories About Sets*.
 - M. M. Postnikov: *Fermat's Theorem: Introduction to Algebraic Number Theory*.
-- N. Steenrod: *The Topology of Fibre Bundles*.
+- W. G. Chinn, N. E. Steenrod: *First Concepts of Topology*.
 - A. Ya. Khinchin: *Three Pearls of Number Theory*.
 - O. Ya. Viro, O. A. Ivanov, N. Yu. Netsvetaev, V. M. Kharlamov: *Elementary Topology*.
 - Ya. P. Ponarin: *Algebra of Complex Numbers in Geometric Problems*.
 - A. A. Zaslavsky: *Geometric Transformations*.
-- V. Akopyan, A. A. Zaslavsky: geometric properties of conic sections.
+- A. V. Akopyan, A. A. Zaslavsky: geometric properties of conic sections.
 - V. I. Arnold: geometry of complex numbers, quaternions, and spins.
 - V. V. Prasolov: *Lobachevsky Geometry*.
 - D. V. Anosov: differential equations and visual methods.
@@ -273,7 +282,7 @@ English quick reference for the Russian awesome math list.
 
 - M. Kline: *Mathematics: The Search for Truth*, *Mathematics: The Loss of Certainty*.
 - A. N. Kolmogorov: *Mathematics in Its Historical Development*.
-- I. K. Shtokalo: *History of Russian Mathematics*.
+- I. Z. Shtokalo: *History of Russian Mathematics*.
 - B. L. van der Waerden: *Science Awakening*.
 
 ## Physics
