@@ -32,16 +32,22 @@ def _iter_headers(md):
         yield header
 
 
-def _get_header_item(header):
-    level, anchor, name = _parse_header(header)
+def _get_header_item(header, used_anchors):
+    level, base, name = _parse_header(header)
+    anchor = base
+    suffix = 1
+    while anchor in used_anchors:
+        anchor = f'{base}-{suffix}'
+        suffix += 1
+    used_anchors.add(anchor)
     indent = '    ' * max(0, level - 1)
-    return _HEADER_TEMPLATE.format(**locals())
+    return _HEADER_TEMPLATE.format(indent=indent, name=name, anchor=anchor)
 
 
 def _gen_items(md):
+    used_anchors = set()
     for header in _iter_headers(md):
-        item = _get_header_item(header)
-        yield item
+        yield _get_header_item(header, used_anchors)
 
 
 def _read_md(filename):
