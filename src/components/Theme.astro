@@ -1,0 +1,33 @@
+<meta name="color-scheme" content="light dark"/>
+<script is:inline>
+  // Apply an explicit choice before the first paint. With no override, CSS
+  // follows the system, including when JavaScript or storage is unavailable.
+  (() => {
+    const key = 'math-library:theme'
+    const root = document.documentElement
+    const system = matchMedia('(prefers-color-scheme: dark)')
+    try {
+      const mode = localStorage.getItem(key)
+      if (mode === 'dark' || mode === 'light') root.style.colorScheme = mode
+    } catch {}
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const button = document.getElementById('theme')
+      const dark = () => root.style.colorScheme ? root.style.colorScheme === 'dark' : system.matches
+      const sync = () => button.setAttribute('aria-pressed', String(dark()))
+      sync()
+      button.hidden = false
+      system.addEventListener('change', sync)
+      button.addEventListener('click', () => {
+        const next = !dark()
+        const mode = next === system.matches ? '' : next ? 'dark' : 'light'
+        root.style.colorScheme = mode
+        sync()
+        try {
+          if (mode) localStorage.setItem(key, mode)
+          else localStorage.removeItem(key)
+        } catch {}
+      })
+    })
+  })()
+</script>

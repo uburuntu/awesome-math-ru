@@ -89,3 +89,9 @@ export function normalize(text) {
 export function matches(text, query) {
   return normalize(query).split(' ').every(word => text.includes(word))
 }
+
+const plural = new Intl.PluralRules('ru')
+export function bookCount(count) {
+  const ending = { one: 'книга', few: 'книги', many: 'книг' }[plural.select(count)]
+  return count + ' ' + ending
+}

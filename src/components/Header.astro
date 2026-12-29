@@ -6,8 +6,8 @@ const { english = false } = Astro.props
   <div class="wrap topbar">
     <a href="/" class="brand">
       <svg width="39" height="36" viewBox="0 0 40 38" aria-hidden="true" fill="none">
-        <path d="M2 8 18 14V36L2 30ZM38 8 22 14V36L38 30Z" fill="#254dc1"/>
-        <path d="M8 3 19 9V12L8 7ZM32 3 21 9V12L32 7Z" fill="#254dc1"/>
+        <path d="M2 8 18 14V36L2 30ZM38 8 22 14V36L38 30Z" fill="var(--blue)"/>
+        <path d="M8 3 19 9V12L8 7ZM32 3 21 9V12L32 7Z" fill="var(--blue)"/>
         <circle cx="20" cy="3.8" r="3.2" fill="#ed5a36"/>
       </svg>
       Маткниги
@@ -21,6 +21,10 @@ const { english = false } = Astro.props
       {!english && <button hidden id="saved" aria-label="Закладки" class="quiet" aria-pressed="false" title="Закладки на этом устройстве">
         <Icon name="bookmark" size={19}/><span>Закладки</span><b>0</b>
       </button>}
+      <button hidden type="button" id="theme" class="quiet" aria-pressed="false"
+        aria-label={english ? 'Dark mode' : 'Тёмная тема'} title={english ? 'Switch theme' : 'Сменить тему'}>
+        <Icon name="moon"/><Icon name="sun"/>
+      </button>
       <a class="language" href={english ? '/' : '/README.en.html'} hreflang={english ? 'ru' : 'en'}>{english ? 'RU' : 'EN'}</a>
       <a href="https://github.com/uburuntu/awesome-math-ru" aria-label="GitHub" title="GitHub">
         <svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">

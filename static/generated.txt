@@ -1,8 +1,6 @@
-index.astro_astro_type_script_index_0_lang.CRqC9VYQ.js
-lora-cyrillic-wght-italic.CHJu9lex.woff2
+index.astro_astro_type_script_index_0_lang.C9AQ86CH.js
 lora-cyrillic-wght-normal.DRKzfQ0F.woff2
-lora-latin-wght-italic.DTMmZM4I.woff2
 lora-latin-wght-normal.DT495e1J.woff2
 onest-cyrillic-wght-normal.B1unPqxC.woff2
 onest-latin-wght-normal.NAtTzReS.woff2
-site.C4AmqIjg.css
+site.C3q_md8m.css

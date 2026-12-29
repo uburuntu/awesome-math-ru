@@ -5,32 +5,33 @@ const { book, index } = Astro.props
 const colors = ['navy','brick','ochre','pine','blue','plum','ink','clay']
 const shapes = ['orbit','triangle','cube','waves','cone','ring']
 const title = book.title.split('.')[0]
-const short = title.length > 32 || title.split(' ').some((word: string) => word.length > 14)
+const short = title.length > 26 || title.split(' ').some((word: string) => word.length > 11)
   ? (book.topic === 'ode' ? 'Уравнения' : topics[book.topic]) : title
-const authors = book.author.split(', ').slice(0,2).join(', ')
+const detail = book.topic === 'physics' ? book.subject : levels[book.level]
 const copy = 'Ссылка на книгу «' + book.title + '»'
 ---
 <li class="book" id={'book-' + book.id} data-topic={book.topic} data-level={book.level} data-section={book.section} data-online={book.online ? 'true' : 'false'}>
   {book.anchors.map((id: string) => <span class="old-anchor" {id}></span>)}
-  <div class={'cover ' + colors[index % colors.length]} aria-hidden="true">
-    <span>{authors}</span>
-    <strong class:list={[{small: short.length > 22}]}>{short}</strong>
-    <svg viewBox="0 0 100 100" stroke="currentColor" stroke-width="1.15" fill="none">
-      <use href={'#figure-' + shapes[index % shapes.length]} />
-    </svg>
+  <div class="bibliography">
+    <div class={'cover ' + colors[index % colors.length]} aria-hidden="true">
+      <strong class:list={[{small: short.length > 22}]}>{short}</strong>
+      <svg viewBox="0 0 100 100" stroke="currentColor" stroke-width="1.15" fill="none">
+        <use href={'#figure-' + shapes[index % shapes.length]} />
+      </svg>
+    </div>
+    <div class="entry">
+      <h3><a href={'#book-' + book.id}>{book.title}</a></h3>
+      <p class="author">{book.author}</p>
+      <p class="meta">{topics[book.topic]} · {detail}</p>
+    </div>
   </div>
-  <div class="entry">
-    <div class="meta">{book.topic === 'physics' ? book.subject : topics[book.topic]}<span>·</span>{levels[book.level]}</div>
-    <h3><a href={'#book-' + book.id}>{book.title}</a></h3>
-    <p class="author">{book.author}</p>
-    <p class="note">{book.note}</p>
-    <footer>
-      {book.href && <a class="source" href={book.href} title={book.label}>
-        {book.online ? (book.href.endsWith('.pdf') ? 'Читать PDF' : 'Читать онлайн') : book.label}
-        <Icon name="external" size={14}/>
-      </a>}
-      <a href={'#book-' + book.id} class="permalink" title={copy} aria-label={copy}><Icon name="link" size={18}/></a>
-    </footer>
-  </div>
-  <button hidden class="quiet star" type="button" aria-pressed="false" aria-label={'Добавить в закладки «' + book.title + '»'} title="Добавить в закладки"><Icon name="bookmark" size={20}/></button>
+  <p class="note">{book.note}</p>
+  <footer>
+    {book.href && <a class="source" href={book.href} title={book.label}>
+      {book.online ? (book.href.endsWith('.pdf') ? 'Читать PDF' : 'Читать онлайн') : book.label}
+      <Icon name="external" size={14}/>
+    </a>}
+    <a href={'#book-' + book.id} class="permalink" title={copy} aria-label={copy}><Icon name="link" size={18}/></a>
+    <button hidden class="quiet star" type="button" aria-pressed="false" aria-label={'Добавить в закладки «' + book.title + '»'} title="Добавить в закладки"><Icon name="bookmark" size={20}/></button>
+  </footer>
 </li>
