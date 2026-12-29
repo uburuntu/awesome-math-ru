@@ -1,11 +1,12 @@
 ---
 import readme from '../../README.md?raw'
 import { Content as Research } from '../../RESEARCH.md'
-import { parseCatalog, topics, levels } from '../lib/catalog.mjs'
+import { parseCatalog, topics, levels, bookCount } from '../lib/catalog.mjs'
 import { paths } from '../lib/paths.mjs'
 import Art from '../components/Art.astro'
 import Book from '../components/Book.astro'
 import Covers from '../components/Covers.astro'
+import Theme from '../components/Theme.astro'
 import Header from '../components/Header.astro'
 import Icon from '../components/Icon.astro'
 import '../styles/site.css'
@@ -25,9 +26,9 @@ const repo = 'https://github.com/uburuntu/awesome-math-ru'
 <html lang="ru">
   <head>
     <meta charset="utf-8"/>
+    <Theme/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="description" content={description}/>
-    <meta name="theme-color" content="#f9f8f2"/>
     <link rel="canonical" href={Astro.site}/>
     <link rel="alternate" hreflang="en" href="/README.en.html"/>
     <link rel="icon" href="/favicons/favicon.ico"/>
@@ -44,21 +45,19 @@ const repo = 'https://github.com/uburuntu/awesome-math-ru'
     <Header/>
     <main>
       <div class="hero wrap" id="математический-список">
-        <h1>Книги по<br/><em>математике</em></h1>
-        <p>От школьной геометрии до теории категорий. Выберите, что почитать и с какой задачи начать.</p>
+        <h1>Книги по математике и физике</h1>
         <Art/>
         <form role="search" id="search" hidden>
-          <Icon name="search" size={24}/>
+          <button aria-label="Найти книги" type="submit"><Icon name="search" size={23}/></button>
           <input type="search" name="q" placeholder="Автор, книга или тема" aria-label="Поиск по каталогу" autocomplete="off" />
           <kbd aria-hidden="true">/</kbd>
-          <button aria-label="Найти книги" type="submit"><Icon name="next" size={23}/></button>
         </form>
         <noscript><a href="#каталог">Перейти к списку книг ↓</a></noscript>
       </div>
       <section class="library" id="каталог" aria-labelledby="catalog-title">
         <div class="wrap" id="содержание">
           <div class="bar">
-            <h2 id="catalog-title">Каталог <span class="count" aria-live="polite" aria-atomic="true">{books.length}</span></h2>
+            <h2 id="catalog-title"><span class="sr-only">Каталог. </span><span class="count" aria-live="polite" aria-atomic="true">{bookCount(books.length)}</span></h2>
             <div class="filters" hidden>
               <label class="choice">
                 <select aria-label="Тема" id="topic">
@@ -100,9 +99,8 @@ const repo = 'https://github.com/uburuntu/awesome-math-ru'
           <a href="#источники">Как мы выбирали книги <Icon name="down" size={16}/></a>
         </div>
         <div class="path-list">
-          {paths.map((path,n) => (
+          {paths.map(path => (
             <article>
-              <div class="number">0{n + 1}</div>
               <h3>{path.title}</h3>
               <p>{path.note}</p>
               <ol>{path.steps.map(([id, note]) => (

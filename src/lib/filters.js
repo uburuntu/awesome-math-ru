@@ -1,4 +1,4 @@
-import { matches, normalize } from './catalog.mjs'
+import { matches, normalize, bookCount, levels } from './catalog.mjs'
 
 const $ = (selector) => document.querySelector(selector)
 const catalog = $('#каталог')
@@ -20,7 +20,11 @@ const synonyms = {
 }
 const books = [...shelf.querySelectorAll('.book')].map(el => ({
   el,
-  text: normalize([el.dataset.section, el.querySelector('.entry').textContent, el.id.slice(5), synonyms[el.id.slice(5)]].join(' ')),
+  text: normalize([
+    el.dataset.section, levels[el.dataset.level], el.id.slice(5), synonyms[el.id.slice(5)],
+    el.querySelector('.entry').textContent, el.querySelector('.note').textContent,
+    el.querySelector('.source')?.textContent,
+  ].join(' ')),
 }))
 const batch = 12
 let limit = batch
@@ -63,8 +67,9 @@ function render() {
     if (show) count++
     el.hidden = !show || count > limit
   }
-  $('.count').textContent = count
+  $('.count').textContent = bookCount(count)
   saved.querySelector('b').textContent = bookmarks.size
+  saved.querySelector('b').hidden = !bookmarks.size
   saved.setAttribute('aria-pressed', String(savedOnly))
   more.hidden = count <= limit
   if (!more.hidden) more.querySelector('span').textContent = 'Показать ещё ' + Math.min(count-limit, batch)

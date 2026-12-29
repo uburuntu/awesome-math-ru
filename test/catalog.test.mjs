@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { test } from 'node:test'
-import { normalize, matches, parseCatalog } from '../src/lib/catalog.mjs'
+import { normalize, matches, parseCatalog, bookCount } from '../src/lib/catalog.mjs'
 import { paths } from '../src/lib/paths.mjs'
 
 const read = file => readFileSync(file, 'utf8')
@@ -67,3 +67,8 @@ for (const file of ['index.html', 'README.en.html']) {
     }
   })
 }
+
+test('book count reflects Russian plurals when the filters change', () => {
+  assert.deepEqual([0, 1, 11, 21, 34, 157].map(bookCount),
+    ['0 книг', '1 книга', '11 книг', '21 книга', '34 книги', '157 книг'])
+})
